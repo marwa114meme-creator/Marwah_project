@@ -80,6 +80,72 @@ the trained weights in `models/`, and (for the video demo) `Celeb-DF-v2.zip`. Ed
 Python 3.13.18, PyTorch 2.14.1, torchvision 0.29.1, scikit-learn 1.6.1, NumPy 2.4.6, pandas 2.2.3, 
 plus OpenCV, SciPy, Matplotlib and facenet-pytorch (MTCNN).
 
+=====================================================
+
+## AWS-Based MLOps Workflow
+
+As part of this project, a basic cloud-based MLOps workflow was implemented using Amazon Web Services (AWS), focusing on model artifact storage, environment preparation, and inference testing.
+
+### AWS Services Used
+
+- **Amazon S3:** Used to store the trained EfficientNet-B0 model, inference script, model metadata, prediction files, and experiment results.
+- **Amazon SageMaker Notebook Instance:** Used as a cloud-based environment to load the trained model and perform inference testing.
+- **PyTorch:** Used to load and execute the trained deep learning model.
+
+### Model Storage and Organisation
+
+The project artifacts were organised in Amazon S3 under the following structure:
+
+```text
+deepfake-detection-cw2/
+│
+├── README.txt
+├── deepfake_detector_effnet_b0.pt
+├── deepfake_inference.py
+├── model_metadata.json
+│
+└── results/
+    ├── test_predictions.csv
+    ├── crossdataset_predictions.csv
+    ├── inference_test_result.json
+    └── sagemaker_inference_test.json
+```
+
+### SageMaker Inference Workflow
+
+The following steps were successfully completed:
+
+1. Prepared an Amazon SageMaker Notebook Instance.
+2. Configured the Python environment with CPU-based PyTorch and Torchvision.
+3. Connected to Amazon S3 and retrieved the project artifacts.
+4. Downloaded the trained EfficientNet-B0 model and inference script.
+5. Loaded the trained model using the custom `DeepfakeDetector` class.
+6. Executed image-level inference within SageMaker.
+7. Saved the inference output as a JSON file and uploaded it to Amazon S3.
+
+### Inference Test Result
+
+A technical inference test was successfully performed using a test face image.
+
+| Metric | Result |
+|---|---|
+| Model | EfficientNet-B0 |
+| Model Version | 1.0.0 |
+| Predicted Label | Real |
+| Fake Probability | 0.2306 |
+| Confidence | 0.7694 |
+| Execution Status | Success |
+
+The test confirmed that the trained model could be loaded and executed successfully in the SageMaker environment.
+
+This single-image test demonstrates successful inference execution and should not be interpreted as a measure of model accuracy or generalisation performance.
+
+### MLOps Scope and Limitations
+
+This implementation demonstrates a basic MLOps workflow through cloud-based model storage, artifact organisation, environment preparation, and inference execution.
+
+Advanced MLOps capabilities such as automated pipelines, continuous deployment, model monitoring, and SageMaker Model Registry were not implemented in this project.
+
 ### Author
 
 Marwah Zoubayk
