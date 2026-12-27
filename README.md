@@ -3,9 +3,10 @@
 ## COS7054 – Coursework 2
 
 ### Project Overview
-This project investigates the use of deep learning techniques for detecting manipulated facial images and deepfake videos.
-
-The project develops and evaluates two deepfake detection models and examines their performance across different datasets.
+ 
+Individual coursework for COS7054 Cloud AI (University of Bradford). 
+Detection of manipulated faces in images and videos with a baseline CNN and a fine-tuned EfficientNet-B0, 
+evaluated on Celeb-DF v2 and, without retraining, on the 140k Real and Fake Faces dataset.
 
 ### Models
 Two deep learning models were implemented and evaluated:
