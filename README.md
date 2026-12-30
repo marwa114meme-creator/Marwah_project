@@ -3,107 +3,78 @@
 ## COS7054 – Coursework 2
 
 ### Project Overview
- 
-Individual coursework for COS7054 Cloud AI (University of Bradford). 
-Detection of manipulated faces in images and videos with a baseline CNN and a fine-tuned EfficientNet-B0, 
+Individual coursework for COS7054 Cloud AI (University of Bradford).
+Detection of manipulated faces in images and videos with a baseline CNN and a fine-tuned EfficientNet-B0,
 evaluated on Celeb-DF v2 and, without retraining, on the 140k Real and Fake Faces dataset.
 
-## Data 
-- **Celeb-DF v2** (590 real and 5,639 fake videos): access by request form (see https://github.com/yuezunli/celeb-deepfakeforensics). 
-Used for training, validation and in-dataset testing. The split is by video: the official test list (518 videos: 178 real, 340 fake), 
-with 15% of the training videos held out for validation. 
-- Faces were cropped with MTCNN (224 x 224, 20 px margin): 20 frames per real video and 3 per fake video in training, 
-20 per real and 10 per fake video in testing; 37,067 crops in total. 
-- **140k Real and Fake Faces** (Kaggle: xhlulu/140k-real-and-fake-faces; Flickr-Faces-HQ real photos and StyleGAN fakes, 256 x 256): 
-used only for cross-dataset evaluation, 5,000 test images (2,500 per class).
+## Data
+- **Celeb-DF v2** (590 real and 5,639 fake videos): access by request form (see https://github.com/yuezunli/celeb-deepfakeforensics).
+  Used for training, validation and in-dataset testing. The split is by video: the official test list
+  (518 videos: 178 real, 340 fake), with 15% of the training videos held out for validation.
+- Faces were cropped with MTCNN (224 x 224, 20 px margin): 20 frames per real video and 3 per fake video in
+  training, 20 per real and 10 per fake video in testing (37,067 crops).
+- **Data cleaning:** exact duplicates (125) and crops without a clearly detected face (215, MTCNN confidence
+  below 0.95) were removed from the training and test data, leaving 36,727 crops
+  (25,135 training, 4,691 validation, 6,901 test).
+- **140k Real and Fake Faces** (Kaggle: xhlulu/140k-real-and-fake-faces; Flickr-Faces-HQ real photos and
+  StyleGAN fakes, 256 x 256): used only for cross-dataset evaluation, 5,000 test images (2,500 per class).
 
-### Models
-Two deep learning models were implemented and evaluated:
-- **Baseline CNN:** four convolutional blocks trained from scratch (389,633 parameters); 6 epochs, AdamW, learning rate 1e-3, batch size 64. 
-- **EfficientNet-B0:** ImageNet-pretrained and fine-tuned (4,008,829 parameters); 4 epochs, AdamW, learning rate 1e-4, batch size 64. 
-- The checkpoint with the best validation AUC was kept. Both models were trained in an earlier Colab session on a T4 GPU; 
-the notebook reloads the saved weights (`RUN_TRAINING = False`). 
+## Models
+- **Baseline CNN:** four convolutional blocks trained from scratch (389,633 parameters); 6 epochs, AdamW,
+  learning rate 1e-3, batch size 64.
+- **EfficientNet-B0:** ImageNet-pretrained and fine-tuned (4,008,829 parameters); 4 epochs, AdamW,
+  learning rate 1e-4, batch size 64.
 
+Both models were trained on the cleaned data on a Colab T4 GPU. The checkpoint with the best validation AUC was kept.
 
-### Evaluation
-The models were evaluated using:
+## Evaluation
+Accuracy, precision, recall, F1-score and ROC-AUC, plus frame aggregation, cross-dataset testing,
+sharpness analysis, error analysis and a reusable inference module.
 
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- ROC-AUC
-
-Additional experiments include:
-
-- Video-level prediction and frame aggregation.
-- Cross-dataset generalisation.
-- Image degradation and sharpness analysis.
-- Error analysis and prediction visualisation.
-- A production-style inference module.
-
-### Key Results
+## Key Results
 
 | Model | Evaluation | Accuracy | ROC-AUC |
 |---|---|---:|---:|
-| Baseline CNN | Celeb-DF Frame | 80.34% | 88.25% |
-| EfficientNet-B0 | Celeb-DF Frame | 95.76% | 99.31% |
-| Baseline CNN | Celeb-DF Video | 83.59% | 91.18% |
-| EfficientNet-B0 | Celeb-DF Video | 98.84% | 99.97% |
-| Baseline CNN | 140k Cross-Dataset | 47.18% | 46.42% |
-| EfficientNet-B0 | 140k Cross-Dataset | 49.56% | 47.72% |
+| Baseline CNN | Celeb-DF Frame | 78.15% | 87.14% |
+| EfficientNet-B0 | Celeb-DF Frame | 96.10% | 99.41% |
+| Baseline CNN | Celeb-DF Video | 79.34% | 90.55% |
+| EfficientNet-B0 | Celeb-DF Video | 99.42% | 99.98% |
+| Baseline CNN | 140k Cross-Dataset | 47.48% | 46.81% |
+| EfficientNet-B0 | 140k Cross-Dataset | 51.06% | 55.29% |
 
-Video level means the mean of the frame scores of a video. At video level EfficientNet-B0 makes 6 errors in 518 videos 
-(4 missed fakes and 2 false alarms); the baseline makes 85. Cross-dataset performance is at chance level.
+Video level is the mean of a video's frame scores. EfficientNet-B0 makes 3 errors in 518 videos
+(1 missed fake and 2 false alarms); the baseline makes 107. Cross-dataset performance is close to chance.
 
-Other analyses in the notebook: image statistics and sharpness comparison between the two datasets, frame-aggregation methods, 
-error analysis, and a production-style inference module.
+## Limitations
+- The split is by video, not by person: every test identity also appears in the training set.
+- Small test set (518 videos). The cross-dataset test is in one direction only and uses 5,000 images.
+- EfficientNet-B0 labels most 140k images as real.
+- Face-crop extraction was run in an earlier session; its code is not in this notebook.
+- The inference module was tested on a few images and two videos only.
 
+## How to Run
+1. Open the notebook in Google Colab with a GPU runtime.
+2. Request Celeb-DF v2. The notebook expects on Google Drive: `faces.zip` or a `faces/` folder,
+   and (for the video demo) `Celeb-DF-v2.zip`. Edit the paths in the first cell.
+3. Save your own `kaggle.json` in the root of your Drive.
+4. Run the cells in order. Set `RUN_TRAINING = True` to train, or `False` to reload weights from `models_clean/`.
 
-## Limitations 
-- The Celeb-DF split is by video, not by person: every identity in the test set also appears in the training set (inferred from file names). 
-- Small test set (518 videos). The cross-dataset test is in one direction only (Celeb-DF to 140k) and uses 5,000 images. 
-- EfficientNet-B0 labels almost all 140k images as real, with high confidence. 
-- Face-crop extraction (MTCNN) was run in an earlier session; this notebook restores the saved crops from Google Drive and does not contain the extraction code. 
-- The AWS cloud architecture is a design proposed in the report; it was not deployed. 
-- The inference module was tested on a handful of images and two videos only. 
- 
-## How to run 
-1. Open the notebook in Google Colab. A CPU runtime is enough for evaluation; a GPU is needed only to retrain. 
-2. Request Celeb-DF v2 (form linked above). The notebook expects on Google Drive: `faces.zip` or a `faces/` folder with the face crops, 
-the trained weights in `models/`, and (for the video demo) `Celeb-DF-v2.zip`. Edit the paths in the first cell to match your Drive. 
-3. Create a Kaggle API token and save `kaggle.json` in the root of your Drive (used to download the 140k test images). 
-4. Run the cells in order. The first run computes and caches predictions on Drive 
-(roughly 20 minutes for the Celeb-DF test split and 17 for the 140k images on CPU). 
- 
-## Environment 
-Python 3.13.18, PyTorch 2.14.1, torchvision 0.29.1, scikit-learn 1.6.1, NumPy 2.4.6, pandas 2.2.3, 
-plus OpenCV, SciPy, Matplotlib and facenet-pytorch (MTCNN).
-
-=====================================================
+## Environment
+[Update from the output of section 13]
 
 ## AWS-Based MLOps Workflow
 
-As part of this project, a basic cloud-based MLOps workflow was implemented using Amazon Web Services (AWS), focusing on model artifact storage, environment preparation, and inference testing.
+A basic cloud workflow was implemented on AWS for model artifact storage and inference testing.
 
-### AWS Services Used
-
-- **Amazon S3:** Used to store the trained EfficientNet-B0 model, inference script, model metadata, prediction files, and experiment results.
-- **Amazon SageMaker Notebook Instance:** Used as a cloud-based environment to load the trained model and perform inference testing.
-- **PyTorch:** Used to load and execute the trained deep learning model.
-
-### Model Storage and Organisation
-
-The project artifacts were organised in Amazon S3 under the following structure:
+- **Amazon S3:** stores the EfficientNet-B0 model, inference script, metadata and results.
+- **Amazon SageMaker Notebook Instance:** loads the model and runs inference (CPU-based PyTorch).
 
 ```text
 deepfake-detection-cw2/
-│
 ├── README.txt
 ├── deepfake_detector_effnet_b0.pt
 ├── deepfake_inference.py
 ├── model_metadata.json
-│
 └── results/
     ├── test_predictions.csv
     ├── crossdataset_predictions.csv
@@ -111,43 +82,23 @@ deepfake-detection-cw2/
     └── sagemaker_inference_test.json
 ```
 
-### SageMaker Inference Workflow
+Steps: prepare the notebook instance, install PyTorch and Torchvision, retrieve the artifacts from S3,
+load the model with the `DeepfakeDetector` class, run image-level inference, and upload the JSON result to S3.
 
-The following steps were successfully completed:
-
-1. Prepared an Amazon SageMaker Notebook Instance.
-2. Configured the Python environment with CPU-based PyTorch and Torchvision.
-3. Connected to Amazon S3 and retrieved the project artifacts.
-4. Downloaded the trained EfficientNet-B0 model and inference script.
-5. Loaded the trained model using the custom `DeepfakeDetector` class.
-6. Executed image-level inference within SageMaker.
-7. Saved the inference output as a JSON file and uploaded it to Amazon S3.
-
-### Inference Test Result
-
-A technical inference test was successfully performed using a test face image.
-
-| Metric | Result |
+| Inference test | Result |
 |---|---|
 | Model | EfficientNet-B0 |
-| Model Version | 1.0.0 |
-| Predicted Label | Real |
-| Fake Probability | 0.2306 |
-| Confidence | 0.7694 |
-| Execution Status | Success |
+| Predicted label | [new result] |
+| Fake probability | [new result] |
+| Confidence | [new result] |
 
-The test confirmed that the trained model could be loaded and executed successfully in the SageMaker environment.
+This single-image test shows that inference runs; it does not measure accuracy.
 
-This single-image test demonstrates successful inference execution and should not be interpreted as a measure of model accuracy or generalisation performance.
+**Scope:** automated pipelines, continuous deployment, model monitoring, SageMaker Model Registry and a
+live endpoint were not implemented.
 
-### MLOps Scope and Limitations
+## Author
+Marwah Zoubayk 
 
-This implementation demonstrates a basic MLOps workflow through cloud-based model storage, artifact organisation, environment preparation, and inference execution.
-
-Advanced MLOps capabilities such as automated pipelines, continuous deployment, model monitoring, and SageMaker Model Registry were not implemented in this project.
-
-### Author
-
-Marwah Zoubayk
-
-COS7054 – Coursework 2
+## UB Number
+25023418
