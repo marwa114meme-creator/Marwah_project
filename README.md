@@ -102,9 +102,9 @@ load the model with the `DeepfakeDetector` class, run image-level inference, and
 | Inference test | Result |
 |---|---|
 | Model | EfficientNet-B0 |
-| Predicted label | [new result] |
-| Fake probability | [new result] |
-| Confidence | [new result] |
+| Predicted label | Real|
+| Fake probability | 0.1033 |
+| Confidence | 0.8967 |
 
 This single-image test shows that inference runs; it does not measure accuracy.
 
