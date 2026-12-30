@@ -1,0 +1,17 @@
+comparison,feature,cliffs_delta,p_value
+Celeb-DF real vs Celeb-DF fake,brightness,-0.003,8.8e-01
+Celeb-DF real vs Celeb-DF fake,contrast,0.108,3.2e-07
+Celeb-DF real vs Celeb-DF fake,sharpness,0.171,5.0e-16
+Celeb-DF real vs Celeb-DF fake,bits_per_pixel,0.188,4.9e-19
+140k real vs 140k fake,brightness,0.002,9.3e-01
+140k real vs 140k fake,contrast,0.074,4.5e-04
+140k real vs 140k fake,sharpness,0.202,9.2e-22
+140k real vs 140k fake,bits_per_pixel,0.112,1.1e-07
+Celeb-DF real vs 140k real,brightness,-0.348,4.0e-61
+Celeb-DF real vs 140k real,contrast,-0.776,7.2e-297
+Celeb-DF real vs 140k real,sharpness,-1.0,0.0e+00
+Celeb-DF real vs 140k real,bits_per_pixel,-1.0,0.0e+00
+Celeb-DF fake vs 140k fake,brightness,-0.356,6.5e-64
+Celeb-DF fake vs 140k fake,contrast,-0.818,0.0e+00
+Celeb-DF fake vs 140k fake,sharpness,-0.999,0.0e+00
+Celeb-DF fake vs 140k fake,bits_per_pixel,-1.0,0.0e+00
