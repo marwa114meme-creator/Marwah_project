@@ -59,8 +59,22 @@ Video level is the mean of a video's frame scores. EfficientNet-B0 makes 3 error
 3. Save your own `kaggle.json` in the root of your Drive.
 4. Run the cells in order. Set `RUN_TRAINING = True` to train, or `False` to reload weights from `models_clean/`.
 
-## Environment
-[Update from the output of section 13]
+
+### Environment & Saved Artifacts 
+
+* **Software Environment:**
+* Python: `3.13.18`
+* PyTorch: `2.14.1+cu130`
+* Torchvision: `0.29.1+cu130`
+* Scikit-learn: `1.6.1`
+* NumPy: `2.4.6`
+* Pandas: `2.2.3`
+
+* **Saved Model & Result Files (`models_clean/`):**
+* `baseline_cnn.pt` & `effnet_b0.pt` (Trained model weights)
+* `deepfake_detector_effnet_b0.pt` & `deepfake_inference.py` (Deployment model & inference script)
+* `test_predictions.csv` & `crossdataset_predictions.csv` (Evaluation predictions)
+* `results.json` (Performance metrics)
 
 ## AWS-Based MLOps Workflow
 
