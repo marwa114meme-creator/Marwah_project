@@ -49,16 +49,16 @@ Video level is the mean of a video's frame scores. EfficientNet-B0 makes 3 error
 - The split is by video, not by person: every test identity also appears in the training set.
 - Small test set (518 videos). The cross-dataset test is in one direction only and uses 5,000 images.
 - EfficientNet-B0 labels most 140k images as real.
-- Face-crop extraction was run in an earlier session; its code is not in this notebook.
-- The inference module was tested on a few images and two videos only.
+- Face-crop extraction is in a separate notebook (01_Face_Extraction.ipynb), which is run first.- The inference module was tested on a few images and two videos only.
 
 ## How to Run
-1. Open the notebook in Google Colab with a GPU runtime.
-2. Request Celeb-DF v2. The notebook expects on Google Drive: `faces.zip` or a `faces/` folder,
-   and (for the video demo) `Celeb-DF-v2.zip`. Edit the paths in the first cell.
+Run `01_Face_Extraction.ipynb` first to create the face crops, then run the detection notebook:
+
+1. Open the detection notebook in Google Colab with a GPU runtime.
+2. Request Celeb-DF v2. The notebooks expect `Celeb-DF-v2.zip` on Google Drive. The detection notebook
+   also expects `faces.zip` or a `faces/` folder. Edit the paths in the first cells.
 3. Save your own `kaggle.json` in the root of your Drive.
 4. Run the cells in order. Set `RUN_TRAINING = True` to train, or `False` to reload weights from `models_clean/`.
-
 
 ### Environment & Saved Artifacts 
 
