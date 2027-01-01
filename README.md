@@ -92,7 +92,6 @@ deepfake-detection-cw2/
 └── results/
     ├── test_predictions.csv
     ├── crossdataset_predictions.csv
-    ├── inference_test_result.json
     └── sagemaker_inference_test.json
 ```
 
